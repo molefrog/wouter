@@ -110,6 +110,27 @@ describe("server-side rendering", () => {
       expect(rendered).toBe("/catalog filter by sort=created_at");
     });
 
+    test("preserves question marks in the search extracted from ssrPath", () => {
+      const PrintSearch = () => {
+        const [location] = useLocation();
+        return (
+          <>
+            {location} filter by {useSearch()}
+          </>
+        );
+      };
+
+      const rendered = withoutLocation(() =>
+        renderToStaticMarkup(
+          <Router ssrPath="/catalog?q=what?again?">
+            <PrintSearch />
+          </Router>
+        )
+      );
+
+      expect(rendered).toBe("/catalog filter by q=what?again?");
+    });
+
     test("doesn't break useSearch hook if not specified", () => {
       const PrintSearch = () => <>{useSearch()}</>;
 

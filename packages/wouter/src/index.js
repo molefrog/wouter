@@ -141,7 +141,8 @@ export const Router = ({ children, ...props }) => {
   // useSearch behavior matches usePathname (proper SSR hydration when client
   // renders <Router> without props after server rendered with ssrPath/ssrSearch)
   if (props.ssrPath) {
-    const [path, search = props.ssrSearch ?? ""] = props.ssrPath.split("?");
+    const [path, ...query] = props.ssrPath.split("?");
+    const search = query.length ? query.join("?") : props.ssrSearch ?? "";
     if (path) (props.ssrSearch = search), (props.ssrPath = path);
   }
 
