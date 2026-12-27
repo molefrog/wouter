@@ -142,7 +142,9 @@ export const Router = ({ children, ...props }) => {
   // renders <Router> without props after server rendered with ssrPath/ssrSearch)
   if (props.ssrPath) {
     const [path, ...query] = props.ssrPath.split("?");
-    const search = query.length ? query.join("?") : props.ssrSearch ?? "";
+    let search = query.length ? query.join("?") : props.ssrSearch ?? "";
+    // Keep a separator when the query itself starts with a question mark.
+    if (query.length && search[0] === "?") search = "?" + search;
     if (path) (props.ssrSearch = search), (props.ssrPath = path);
   }
 
