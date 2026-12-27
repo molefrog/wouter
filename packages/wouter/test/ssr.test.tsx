@@ -110,6 +110,38 @@ describe("server-side rendering", () => {
       expect(rendered).toBe("/catalog filter by sort=created_at");
     });
 
+    test.each([
+      ["/catalog?q=what?again?", undefined, "q=what?again?"],
+      ["/catalog??foo", undefined, "?foo"],
+      ["/catalog??", undefined, "?"],
+      ["/catalog?", "fallback", ""],
+      ["/catalog", "?fallback", "fallback"],
+      ["/catalog?q=what%3Fagain?", undefined, "q=what%3Fagain?"],
+      ["/catalog??a%3Fb?", undefined, "?a%3Fb?"],
+      ["/catalog???a?", undefined, "??a?"],
+      ["/catalog?q=a??b?", undefined, "q=a??b?"],
+      ["/catalog", undefined, ""],
+    ])("preserves the search in ssrPath %s", (path, ssrSearch, expected) => {
+      const PrintSearch = () => {
+        const [location] = useLocation();
+        return (
+          <>
+            {location} filter by {useSearch()}
+          </>
+        );
+      };
+
+      const rendered = withoutLocation(() =>
+        renderToStaticMarkup(
+          <Router ssrPath={path} ssrSearch={ssrSearch}>
+            <PrintSearch />
+          </Router>
+        )
+      );
+
+      expect(rendered).toBe("/catalog filter by " + expected);
+    });
+
     test("doesn't break useSearch hook if not specified", () => {
       const PrintSearch = () => <>{useSearch()}</>;
 
