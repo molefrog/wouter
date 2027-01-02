@@ -88,7 +88,7 @@ dashboards and more.
   - [Can I initiate navigation from outside a component?](#can-i-initiate-navigation-from-outside-a-component)
   - [Can I use _wouter_ in my TypeScript project?](#can-i-use-wouter-in-my-typescript-project)
   - [How can add animated route transitions?](#how-can-add-animated-route-transitions)
-  - [How do I add view transitions to my app?](#how-do-i-add-view-transitions-to-my-app)
+  - [How do I add view transitions to my app?](#how-do-i-use-wouter-with-view-transitions-api)
   - [Preact support?](#preact-support)
   - [Server-side Rendering support (SSR)?](#server-side-rendering-support-ssr)
   - [How do I configure the router to render a specific route in tests?](#how-do-i-configure-the-router-to-render-a-specific-route-in-tests)
@@ -165,7 +165,7 @@ These can be used separately from the main module and have an interface similar 
 
 Import from `wouter` module.
 
-- **[`useRoute`](#useroute-the-power-of-hooks)** — shows whether or not current page matches the
+- **[`useRoute`](#useroute-route-matching-and-parameters)** — shows whether or not current page matches the
   pattern provided.
 - **[`useLocation`](#uselocation-working-with-the-history)** — allows to manipulate current
   router's location, by default subscribes to browser location. **Note:** this isn't the same as `useBrowserLocation`, read below.
@@ -182,7 +182,7 @@ Import from `wouter` module.
 - **[`<Link />`](#link-hrefpath-)** — wraps `<a>`, allows to perform a navigation.
 - **[`<Switch />`](#switch-)** — exclusive routing, only renders the first matched route.
 - **[`<Redirect />`](#redirect-topath-)** — when rendered, performs an immediate navigation.
-- **[`<Router />`](#router-hookhook-matchermatchfn-basebasepath-)** — an optional top-level
+- **[`<Router />`](#router-hookhook-parserfn-basebasepath-hrefsfn-)** — an optional top-level
   component for advanced routing configuration.
 
 ## Hooks API
@@ -319,7 +319,7 @@ Because these hooks have return values similar to `useState`, it is easy and fun
 
 ### `useParams`: extracting matched parameters
 
-This hook allows you to access the parameters exposed through [matching dynamic segments](#matching-dynamic-segments). Internally, we simply wrap your components in a context provider allowing you to access this data anywhere within the `Route` component.
+This hook allows you to access the parameters exposed through [matching dynamic segments](#useroute-route-matching-and-parameters). Internally, we simply wrap your components in a context provider allowing you to access this data anywhere within the `Route` component.
 
 This allows you to avoid "prop drilling" when dealing with deeply nested components within the route. **Note:** `useParams` will only extract parameters from the closest parent route.
 
@@ -840,7 +840,7 @@ the package.
 
 ### How can add animated route transitions?
 
-Let's take look at how wouter routes can be animated with [`framer-motion`](framer.com/motion).
+Let's take look at how wouter routes can be animated with [`framer-motion`](https://www.framer.com/motion/).
 Animating enter transitions is easy, but exit transitions require a bit more work. We'll use the `AnimatePresence` component that will keep the page in the DOM until the exit animation is complete.
 
 Unfortunately, `AnimatePresence` only animates its **direct children**, so this won't work:
