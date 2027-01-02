@@ -88,6 +88,18 @@ describe("server-side rendering", () => {
     delete context.redirectTo;
   });
 
+  test("captures a redirect specified with href in SSR context", () => {
+    const context: SsrContext = {};
+    renderToStaticMarkup(
+      <Router ssrPath="/" ssrContext={context}>
+        <Route path="/">
+          <Redirect href="/foo?next=bar#section" />
+        </Route>
+      </Router>
+    );
+    expect(context.redirectTo).toBe("/foo?next=bar#section");
+  });
+
   describe("rendering with given search string", () => {
     test("allows to override search string", () => {
       const App = () => {

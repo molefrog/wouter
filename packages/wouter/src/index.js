@@ -352,7 +352,7 @@ export const Redirect = (props) => {
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (ssrContext) {
-    ssrContext.redirectTo = to;
+    ssrContext.redirectTo = to || href;
   }
 
   return null;
