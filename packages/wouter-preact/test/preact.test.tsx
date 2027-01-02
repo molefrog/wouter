@@ -295,6 +295,17 @@ describe("useSyncExternalStore shim", () => {
 });
 
 describe("Preact SSR", () => {
+  test("captures a redirect specified with href in SSR context", async () => {
+    const { Router, Redirect } = await loadPreact();
+    const context: WouterPreact.SsrContext = {};
+    renderToString(
+      <Router ssrPath="/" ssrContext={context}>
+        <Redirect href="/foo?next=bar#section" />
+      </Router>
+    );
+    expect(context.redirectTo).toBe("/foo?next=bar#section");
+  });
+
   test.skip("supports SSR (fix: useSyncExternalStore polyfill in Bun)", async () => {
     const { Router, useLocation } = await loadPreact();
 
